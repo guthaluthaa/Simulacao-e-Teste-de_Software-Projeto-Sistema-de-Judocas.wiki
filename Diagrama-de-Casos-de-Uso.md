@@ -156,3 +156,31 @@
 | **Requisitos Não-Funcionais**    | E1-1. Usabilidade<br>E1-2. Integridade de Dados                                               |
 
 ---
+
+# Requisitos de Casos de Uso
+
+## Casos de Uso
+
+| **Nome do Caso de Uso**        | **Prioridade** | **Nº** | **Descrição**                                                                                   |
+|--------------------------------|----------------|--------|-------------------------------------------------------------------------------------------------|
+| Adicionar Aluno                | E              | 1      | Este caso de uso permite ao Secretário adicionar um novo aluno no sistema.                    |
+| Atualizar Aluno                | E              | 2      | Este caso de uso permite ao Secretário atualizar os dados de um aluno.                        |
+| Buscar Aluno                   | E              | 3      | Este caso de uso permite ao Secretário buscar dados de alunos a partir de seu número de registro. |
+| Adicionar Professor            | E              | 4      | Este caso de uso permite ao Secretário adicionar um novo professor no sistema.                |
+| Atualizar Professor            | E              | 5      | Este caso de uso permite ao Secretário atualizar os dados de um professor.                    |
+| Buscar Professor               | E              | 6      | Este caso de uso permite ao Secretário apagar do sistema o registro de um professor.          |
+| Adicionar Entidade             | E              | 7      | Este caso de uso permite ao Secretário adicionar uma nova entidade no sistema.                |
+| Atualizar Entidade             | E              | 8      | Este caso de uso permite ao Secretário atualizar os dados de uma entidade.                    |
+| Buscar Entidade                | E              | 9      | Este caso de uso permite ao Secretário buscar dados de uma entidade a partir de seu CNPJ.     |
+| Emitir Relatórios              | E              | 10     | Permite emitir relatórios referentes a Alunos, Professores e Entidades.                       |
+| Emitir Carteira de Filiado     | E              | 11     | Permite emissão de primeira ou segunda via da carteira de filiação (Professor ou Aluno).      |
+| Lista de Aniversariantes do Mês | H             | 12     | Permite a emissão da lista de filiados que aniversariam no mês corrente.                      |
+
+---
+
+## Aplicações
+
+| **Nome da Aplicação** | **Descrição**                                                                                                                                  |
+|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| JitaKyoei             | Aplicação desktop para gerenciar as transações de inserção, edição, busca e deleção de Filiados e Entidades.<br>Utiliza os Casos de Uso: E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, H13, H14, H15. |
+
