@@ -16,4 +16,4 @@ Integrantes:
 
 
 
-![image](https://github.com/user-attachments/assets/40fc107f-5117-4e63-b8bf-83bf5ed349e8)
+![image](https://github.com/user-attachments/assets/90c9861f-5021-474b-beb9-7801f2afbde0)
