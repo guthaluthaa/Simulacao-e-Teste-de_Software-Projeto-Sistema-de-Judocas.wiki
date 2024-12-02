@@ -1,4 +1,4 @@
-## "Erros: Especificação de Requisitos SRS"
+## Erros: Arquivo "Especificação de Requisitos SRS"
 
 No arquivo "Especificação de Requisitos SRS", alguns erros foram encontrados, são eles:
 
@@ -11,7 +11,7 @@ No arquivo "Especificação de Requisitos SRS", alguns erros foram encontrados, 
 - Confusão no Escopo: "outras entidades" são mencionadas, além de academias oferecem prática de Judô, mas não define quais são essas entidades ou se terão tratamento específico no sistema.
 
 
-## "Erros: Formulário de Casos de Uso"
+## Erros: Arquivo "Formulário de Casos de Uso"
 
 No arquivo "Formulário de Casos de Uso", alguns erros foram encontrados, são eles:
 
@@ -26,7 +26,7 @@ No arquivo "Formulário de Casos de Uso", alguns erros foram encontrados, são e
 - Falta de Validação no Trigger: O trigger "Atualização de professor" não menciona como o sistema notifica mudanças ao Secretário, deixando lacunas no processo.
 
 
-## "Erros: Diagramas de Classe - Caso de Uso - Colaboração - Modelo de Domínio"
+## Erros: Arquivo "Diagramas de Classe - Caso de Uso - Colaboração - Modelo de Domínio"
 
 No arquivo "Diagramas de Classe - Caso de Uso - Colaboração - Modelo de Domínio", alguns erros foram encontrados dentre os diagramas nele presentes.
 
