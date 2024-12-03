@@ -249,3 +249,160 @@ Complexidade Ciclomática = 2
 ---
 
 
+
+
+
+
+
+
+# 4 - actionPerformed( ) da classe EntidadeBuscarView
+
+## Código
+![image](https://github.com/user-attachments/assets/d1c5af8a-9ef5-4741-b5df-d02ca7c6af55)
+
+Código: https://github.com/guthaluthaa/Simulacao-e-Teste-de_Software-Projeto-Sistema-de-Judocas/blob/564f9415b23548ff1727891398ccb6655854042b/src/main/java/org/fpij/jitakyoei/view/EntidadeBuscarView.java#L49-L58
+
+## Grafo de fluxo
+![image](https://github.com/user-attachments/assets/07a38fe6-4180-4bdf-89e3-cc26e82ba980)
+
+Complexidade Ciclomática = 2
+
+### Descrição dos Nós
+
+### Nós do Método `setAlunoList()`
+
+1. **Nó 1**: Recuperação do valor da variável `nome`:
+   ```java
+   String nome = getNome();
+
+2. **Nó 2**: Verificação da condição:
+   `if (nome != null && nome.trim().equals("")) {`
+
+3. **Nó 3**: Atribuição de null à variável nome, caso a condição seja verdadeira:
+   `nome = null;`
+
+4. **Nó 4**:  
+   Chamada ao método buscarEntidades com o valor de nome:
+   `buscarEntidades(nome);`
+
+---
+
+## Casos de Teste
+
+
+### Casos de Teste para o Método `actionPerformed()`
+
+**Teste 1: `nome` é `null`**  
+**Entrada**: `getNome()` retorna `null`.  
+**Caminho**: 1 → 2 (falso) → 4 → F  
+**Verificação**: O método chama `buscarEntidades(null)`.
+
+---
+
+**Teste 2: `nome` é uma string vazia**  
+**Entrada**: `getNome()` retorna `""`.  
+**Caminho**: 1 → 2 (verdadeiro) → 3 → 4 → F  
+**Verificação**: O método chama `buscarEntidades(null)`.
+
+---
+
+**Teste 3: `nome` é uma string contendo apenas espaços**  
+**Entrada**: `getNome()` retorna `"   "`.  
+**Caminho**: 1 → 2 (verdadeiro) → 3 → 4 → F  
+**Verificação**: O método chama `buscarEntidades(null)`.
+
+---
+
+**Teste 4: `nome` é uma string não vazia e válida**  
+**Entrada**: `getNome()` retorna `"João"`.  
+**Caminho**: 1 → 2 (falso) → 4 → F  
+**Verificação**: O método chama `buscarEntidades("João")`.
+
+
+
+
+
+
+
+# 5 - getRegistroFpij( ) da classe ProfessorBuscarView
+
+## Código
+![image](https://github.com/user-attachments/assets/a46fd23f-1ecd-4b71-8ea4-8c8c8ce72f9d)
+
+Código: https://github.com/guthaluthaa/Simulacao-e-Teste-de_Software-Projeto-Sistema-de-Judocas/blob/564f9415b23548ff1727891398ccb6655854042b/src/main/java/org/fpij/jitakyoei/view/ProfessorBuscarView.java#L96-L108
+
+## Grafo de fluxo
+![image](https://github.com/user-attachments/assets/ef799cfb-7a03-4256-871c-b632b3acc63e)
+
+Complexidade Ciclomática = 2
+
+### Descrição dos Nós
+
+### Nós do Método `setAlunoList()`
+
+1. **Nó 1**:    Recuperação e ajuste do valor da variável `registro`:
+   ```java
+   String registro = campoBusca.getRegistroFpij().trim();
+
+2. **Nó 2**: Verificação da condição:
+   `if (registro == null || registro.equals("")) {`
+
+3. **Nó 3**: Bloco try, onde tenta converter o valor de registro para um número do tipo Long:
+   `return Long.parseLong(campoBusca.getRegistroFpij().trim());`
+
+4. **Nó 4**: Retorno do valor convertido (caso a conversão seja bem-sucedida).
+   `buscarEntidades(nome);`
+
+5. **Nó 5**: Bloco catch, onde uma mensagem é exibida ao usuário caso ocorra uma exceção:
+   `JOptionPane.showMessageDialog(gui, "Digite um número de registro válido!");`
+
+6. **Nó 6**: Retorno de null caso o registro seja null ou esteja vazio:
+  `return null;`
+
+7. **Nó 7**: Finalização do método.
+---
+
+## Casos de Teste
+
+---
+
+### Casos de Teste para o Método `getRegistroFpij()`
+
+**Teste 1: `registro` é `null`**  
+**Entrada**: `campoBusca.getRegistroFpij()` retorna `null`.  
+**Caminho**: 1 → 2 (verdadeiro) → 7 → F  
+**Verificação**: O método retorna `null`.
+
+---
+
+**Teste 2: `registro` é uma string vazia**  
+**Entrada**: `campoBusca.getRegistroFpij()` retorna `""`.  
+**Caminho**: 1 → 2 (verdadeiro) → 7 → F  
+**Verificação**: O método retorna `null`.
+
+---
+
+**Teste 3: `registro` é uma string contendo apenas espaços**  
+**Entrada**: `campoBusca.getRegistroFpij()` retorna `"   "`.  
+**Caminho**: 1 → 2 (verdadeiro) → 7 → F  
+**Verificação**: O método retorna `null`.
+
+---
+
+**Teste 4: `registro` é uma string numérica válida**  
+**Entrada**: `campoBusca.getRegistroFpij()` retorna `"12345"`.  
+**Caminho**: 1 → 2 (falso) → 3 → 4 → F  
+**Verificação**: O método retorna o valor `12345` como um objeto `Long`.
+
+---
+
+**Teste 5: `registro` é uma string com caracteres inválidos**  
+**Entrada**: `campoBusca.getRegistroFpij()` retorna `"abc123"`.  
+**Caminho**: 1 → 2 (falso) → 3 → 5 → 7 → F  
+**Verificação**: O método exibe a mensagem "Digite um número de registro válido!" e retorna `null`.
+
+---
+
+
+
+
