@@ -35,7 +35,7 @@ No Diagrama de Classe, alguns erros foram encontrados, são eles:
 - Falta de Herança: A decisão de usar agregação em vez de herança entre "Aluno" e "Professor" é questionável, pois ambos compartilham atributos comuns. Isso pode dificultar a manutenção e a escalabilidade do sistema.
 
 
-No Diagrama de Comunicação, alguns erros foram encontrados, são eles:
+No Diagrama de Colaboração, alguns erros foram encontrados, são eles:
 
 - Generalização Inadequada: O comentário "os outros casos de uso são semelhantes" generaliza demais, sem especificar as mudanças entre os casos de uso.
 
