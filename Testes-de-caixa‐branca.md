@@ -8,6 +8,8 @@ Código: https://github.com/guthaluthaa/Simulacao-e-Teste-de_Software-Projeto-Si
 ## Grafo de fluxo
 ![image](https://github.com/user-attachments/assets/b88b5508-dd0d-454c-b71c-05a022053171)
 
+Complexidade Ciclomática = 4
+
 ### Descrição dos Nós
 
 1. **Nó 1**: Representa a inicialização do objeto `Filiado filiado = new Filiado();`.
