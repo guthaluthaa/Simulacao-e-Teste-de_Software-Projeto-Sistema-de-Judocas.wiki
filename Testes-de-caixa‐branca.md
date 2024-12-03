@@ -178,3 +178,74 @@ alunoTableModel.setDataVector(data, new String[] { "Resistro", "Nome", "Professo
 **Caminho**: 1 → 2 → 3 → 5 (exceção capturada) → 6 → 7 → F  
 **Verificação**: O método captura a exceção, exibe o stack trace e configura um array vazio no modelo da tabela.
 
+
+
+
+
+
+# 3 - list( ) da classe DAOImpl
+
+## Código
+![image](https://github.com/user-attachments/assets/ac39e283-bef2-4d06-8dd5-7a99bfd7a19f)
+
+Código: https://github.com/guthaluthaa/Simulacao-e-Teste-de_Software-Projeto-Sistema-de-Judocas/blob/564f9415b23548ff1727891398ccb6655854042b/src/main/java/org/fpij/jitakyoei/model/dao/DAOImpl.java#L57-L64
+
+## Grafo de fluxo
+![image](https://github.com/user-attachments/assets/76bcf2c7-141a-4068-92a1-6d2cab6b3869)
+
+Complexidade Ciclomática = 2
+
+### Descrição dos Nós
+
+### Nós do Método `setAlunoList()`
+
+1. **Nó 1**:    Criação da lista `objects` e a inicialização do conjunto de resultados `result`:
+   ```java
+   List<E> objects = new ArrayList<E>();
+   ObjectSet<E> result = db.queryByExample(clazz);
+
+2. **Nó 2**: Verificação da condição no loop while:
+   `while (result.hasNext()) {`
+
+3. **Nó 3**: Corpo do loop, adicionando o próximo elemento ao objeto objects:
+   `objects.add((E) result.next());`
+
+4. **Nó 4**:  
+   Finalização do método, retornando a lista objects:
+   `return objects;`
+
+---
+
+## Casos de Teste
+
+### Casos de Teste para o Método `list()`
+
+**Teste 1: `result` vazio**  
+**Entrada**: Nenhum objeto correspondente encontrado por `db.queryByExample(clazz)`.  
+**Caminho**: 1 → 2 (falso) → 4 → F  
+**Verificação**: O método retorna uma lista vazia sem erros.
+
+---
+
+**Teste 2: `result` com um elemento**  
+**Entrada**: `db.queryByExample(clazz)` retorna um conjunto com um único objeto.  
+**Caminho**: 1 → 2 (verdadeiro) → 3 → 2 (falso) → 4 → F  
+**Verificação**: O método retorna uma lista com um único elemento correspondente.
+
+---
+
+**Teste 3: `result` com múltiplos elementos**  
+**Entrada**: `db.queryByExample(clazz)` retorna um conjunto com vários objetos.  
+**Caminho**: 1 → 2 (verdadeiro) → 3 → 2 (verdadeiro) → 3 … (repetição até esgotar os elementos) → 2 (falso) → 4 → F  
+**Verificação**: O método retorna uma lista contendo todos os elementos correspondentes.
+
+---
+
+**Teste 4: Exceção ao adicionar elementos**  
+**Entrada**: Uma exceção ocorre durante a chamada de `result.next()`.  
+**Caminho**: 1 → 2 (verdadeiro) → 3 (exceção ocorre).  
+**Verificação**: O método lança uma exceção e não retorna nenhum resultado.
+
+---
+
+
