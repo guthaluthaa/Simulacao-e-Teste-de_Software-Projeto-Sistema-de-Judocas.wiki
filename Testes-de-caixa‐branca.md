@@ -82,3 +82,99 @@ Complexidade Ciclomática = 4
 **Entrada**: `campoBusca.getNome() = null`, `campoBusca.getRegistroFpij() = "123.45"`  
 **Caminho**: I → 1 → 2 (falso) → 4 (verdadeiro) → 5 (try falha) → 6 (catch executado) → F  
 **Verificação**: Uma mensagem é exibida: `Nº de Registro inválido! No registro só pode haver números.` O método retorna sem executar a busca.
+
+
+
+
+
+
+# 2 - setAlunoList( ) da classe AlunoBuscarView
+
+## Código
+![image](https://github.com/user-attachments/assets/eeafc846-d833-44a4-ad26-9c3de32de07e)
+
+Código: https://github.com/guthaluthaa/Simulacao-e-Teste-de_Software-Projeto-Sistema-de-Judocas/blob/06742e75dc7e7f339e122304b083eccfe7b2179f/src/main/java/org/fpij/jitakyoei/view/AlunoBuscarView.java#L76-L90
+
+## Grafo de fluxo
+![image](https://github.com/user-attachments/assets/494a6b19-f0cc-49d6-9f29-056fdb2999cb)
+
+Complexidade Ciclomática = 3
+
+### Descrição dos Nós
+
+### Nós do Método `setAlunoList()`
+
+1. **Nó 1**: `Object[][] data = new Object[alunoList.size()][4];`  
+   Inicialização da matriz de dados.
+
+2. **Nó 2**: `for (int i = 0; i < alunoList.size(); i++) {`  
+   Início do loop para iterar sobre os elementos da lista.
+
+3. **Nó 3**: `try {`  
+   Início do bloco `try` para tratar exceções durante as atribuições.
+
+4. **Nó 4**:  
+   Atribuições de valores ao array `data`:
+   ```java
+   data[i][0] = alunoList.get(i).getFiliado().getId();
+   data[i][1] = alunoList.get(i).getFiliado().getNome();
+   data[i][2] = alunoList.get(i).getProfessor().getFiliado().getNome();
+   data[i][3] = alunoList.get(i).getEntidade().getNome();
+
+5. **Nó 5**:  
+` } catch (Exception e) {
+    e.printStackTrace();
+  }`
+
+6. **Nó 6**:  
+  Volta para o início do laço for após completar a iteração.
+
+7. **Nó 7**: 
+`
+alunoTableModel.setDataVector(data, new String[] { "Resistro", "Nome", "Professor", "Entidade" });
+`
+---
+
+## Casos de Teste
+### Casos de Teste para o Método `setAlunoList()`
+
+**Teste 1: Lista vazia**  
+**Entrada**: `alunoList = []`  
+**Caminho**: 1 → 2 (laço não executado) → 7 → F  
+**Verificação**: O método configura um array vazio no modelo da tabela sem gerar exceções.
+
+---
+
+**Teste 2: Lista com elementos válidos**  
+**Entrada**: `alunoList` contém objetos válidos onde `getFiliado`, `getProfessor`, e `getEntidade` não são `null`.  
+**Caminho**: 1 → 2 → 3 → 4 (valores atribuídos com sucesso) → 6 → 2 (próxima iteração) → 7 → F  
+**Verificação**: O método preenche corretamente os dados no array `data` e configura o modelo da tabela sem gerar exceções.
+
+---
+
+**Teste 3: Exceção ao acessar dados de um elemento**  
+**Entrada**: `alunoList` contém um elemento com `getFiliado` ou `getEntidade` igual a `null`.  
+**Caminho**: 1 → 2 → 3 → 5 (exceção capturada) → 6 → 2 (próxima iteração) → 7 → F  
+**Verificação**: O método captura a exceção, exibe o stack trace e continua processando os outros elementos da lista.
+
+---
+
+**Teste 4: Mistura de elementos válidos e inválidos na lista**  
+**Entrada**: `alunoList` contém elementos onde alguns são válidos e outros possuem propriedades `null`.  
+**Caminho**: 1 → 2 → 3 → 4 (elemento válido processado) → 6 → 2 → 3 → 5 (exceção capturada para elemento inválido) → 6 → 2 → 7 → F  
+**Verificação**: O método processa os elementos válidos, captura exceções para os inválidos, exibe o stack trace e configura os dados no modelo da tabela para os elementos válidos.
+
+---
+
+**Teste 5: Lista com um único elemento válido**  
+**Entrada**: `alunoList` contém um único elemento com todas as propriedades preenchidas corretamente.  
+**Caminho**: 1 → 2 → 3 → 4 (valores atribuídos com sucesso) → 6 → 7 → F  
+**Verificação**: O método preenche o array `data` com os valores do único elemento e configura o modelo da tabela corretamente.
+
+---
+
+**Teste 6: Lista com um único elemento inválido**  
+**Entrada**: `alunoList` contém um único elemento com `getFiliado` ou `getProfessor` igual a `null`.  
+**Caminho**: 1 → 2 → 3 → 5 (exceção capturada) → 6 → 7 → F  
+**Verificação**: O método captura a exceção, exibe o stack trace e configura um array vazio no modelo da tabela.
+
